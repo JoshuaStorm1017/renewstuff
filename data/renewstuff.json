@@ -1,0 +1,270 @@
+{
+  "session": {
+    "userId": "usr_josh",
+    "userName": "Josh Storm",
+    "role": "admin"
+  },
+  "workspace": {
+    "id": "workspace_renewstuff",
+    "organizationName": "Northstar Legal Ops",
+    "defaultLegalOwner": "Amara Singh",
+    "approvalPolicy": "Legal approval is required for non-standard clauses; finance approval is required for annual value above 50000.",
+    "departments": [
+      "Sales",
+      "Legal",
+      "Finance",
+      "Security",
+      "Procurement"
+    ],
+    "clausePlaybook": "Prefer mutual confidentiality, capped liability at fees paid, and no auto-renewal longer than one year without owner review.",
+    "updatedAt": "2026-06-01T15:00:00.000Z"
+  },
+  "contracts": [
+    {
+      "id": "ctr_acme_msa",
+      "title": "Acme Corp MSA",
+      "counterpartyId": "cpt_acme",
+      "type": "MSA",
+      "stage": "Legal review",
+      "owner": "Evan Brooks",
+      "department": "Sales",
+      "value": 84000,
+      "currency": "USD",
+      "risk": "Medium",
+      "effectiveDate": "2026-07-01",
+      "renewalDate": "2027-07-01",
+      "sourceUri": "/contracts/acme-msa.docx",
+      "tags": [
+        "enterprise",
+        "redline"
+      ],
+      "notes": "Security exhibit under review.",
+      "archivedAt": null,
+      "createdAt": "2026-06-02T10:00:00.000Z",
+      "updatedAt": "2026-06-10T16:00:00.000Z"
+    },
+    {
+      "id": "ctr_zenith_dpa",
+      "title": "Zenith Health DPA",
+      "counterpartyId": "cpt_zenith",
+      "type": "DPA",
+      "stage": "Business approval",
+      "owner": "Amara Singh",
+      "department": "Security",
+      "value": 0,
+      "currency": "USD",
+      "risk": "High",
+      "effectiveDate": "2026-06-25",
+      "renewalDate": "2027-06-25",
+      "sourceUri": "/contracts/zenith-dpa.pdf",
+      "tags": [
+        "privacy",
+        "healthcare"
+      ],
+      "notes": "HIPAA-adjacent obligations need owner confirmation.",
+      "archivedAt": null,
+      "createdAt": "2026-06-04T11:00:00.000Z",
+      "updatedAt": "2026-06-11T09:15:00.000Z"
+    },
+    {
+      "id": "ctr_nova_order",
+      "title": "Nova Labs order form",
+      "counterpartyId": "cpt_nova",
+      "type": "Order form",
+      "stage": "Renewal",
+      "owner": "Mina Patel",
+      "department": "Sales",
+      "value": 126000,
+      "currency": "USD",
+      "risk": "Low",
+      "effectiveDate": "2026-05-15",
+      "renewalDate": "2026-08-15",
+      "sourceUri": "/contracts/nova-order.pdf",
+      "tags": [
+        "renewal",
+        "strategic"
+      ],
+      "notes": "Renewal discussion starts in July.",
+      "archivedAt": null,
+      "createdAt": "2026-05-01T12:00:00.000Z",
+      "updatedAt": "2026-07-14T07:08:45.767Z"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "cls_acme_liability",
+      "contractId": "ctr_acme_msa",
+      "clauseType": "Limitation of liability",
+      "status": "Redlined",
+      "risk": "Medium",
+      "preferredLanguage": "Liability capped at fees paid in the previous twelve months.",
+      "fallbackLanguage": "Liability capped at two times fees paid.",
+      "notes": "Customer requested uncapped confidentiality carveout.",
+      "archivedAt": null,
+      "createdAt": "2026-06-05T12:00:00.000Z",
+      "updatedAt": "2026-06-10T16:00:00.000Z"
+    },
+    {
+      "id": "cls_zenith_dpa",
+      "contractId": "ctr_zenith_dpa",
+      "clauseType": "Data processing",
+      "status": "Escalated",
+      "risk": "High",
+      "preferredLanguage": "Standard DPA with subprocessors and audit process attached.",
+      "fallbackLanguage": "Security team must approve any custom audit language.",
+      "notes": "Customer wants broad onsite audit rights.",
+      "archivedAt": null,
+      "createdAt": "2026-06-04T11:30:00.000Z",
+      "updatedAt": "2026-06-11T09:15:00.000Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "apr_acme_finance",
+      "reviewName": "Acme finance review",
+      "contractId": "ctr_acme_msa",
+      "reviewer": "Noah Reed",
+      "function": "Finance",
+      "decision": "Pending",
+      "dueDate": "2026-06-17",
+      "comments": "Confirm payment terms and discount approval.",
+      "archivedAt": null,
+      "createdAt": "2026-06-10T16:00:00.000Z",
+      "updatedAt": "2026-06-10T16:00:00.000Z"
+    },
+    {
+      "id": "apr_zenith_security",
+      "reviewName": "Zenith security review",
+      "contractId": "ctr_zenith_dpa",
+      "reviewer": "Priya Shah",
+      "function": "Security",
+      "decision": "Pending",
+      "dueDate": "2026-06-14",
+      "comments": "Review custom audit language.",
+      "archivedAt": null,
+      "createdAt": "2026-06-08T10:00:00.000Z",
+      "updatedAt": "2026-06-11T09:15:00.000Z"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "obl_nova_qbr",
+      "contractId": "ctr_nova_order",
+      "owner": "Mina Patel",
+      "obligation": "Quarterly business review",
+      "dueDate": "2026-07-15",
+      "cadence": "Quarterly",
+      "status": "Open",
+      "evidenceNote": "Schedule with customer success.",
+      "archivedAt": null,
+      "createdAt": "2026-05-15T10:00:00.000Z",
+      "updatedAt": "2026-06-07T10:00:00.000Z"
+    },
+    {
+      "id": "obl_zenith_security",
+      "contractId": "ctr_zenith_dpa",
+      "owner": "Priya Shah",
+      "obligation": "Security questionnaire update",
+      "dueDate": "2026-06-21",
+      "cadence": "Annual",
+      "status": "In progress",
+      "evidenceNote": "SOC 2 bridge letter attached in shared drive.",
+      "archivedAt": null,
+      "createdAt": "2026-06-08T10:00:00.000Z",
+      "updatedAt": "2026-06-11T09:15:00.000Z"
+    }
+  ],
+  "counterparties": [
+    {
+      "id": "cpt_acme",
+      "name": "Acme Corp",
+      "industry": "SaaS",
+      "owner": "Evan Brooks",
+      "jurisdiction": "Delaware, US",
+      "risk": "Medium",
+      "activeContractIds": [
+        "ctr_acme_msa"
+      ],
+      "notes": "Strategic enterprise prospect.",
+      "archivedAt": null,
+      "createdAt": "2026-06-02T10:00:00.000Z",
+      "updatedAt": "2026-06-10T16:00:00.000Z"
+    },
+    {
+      "id": "cpt_zenith",
+      "name": "Zenith Health",
+      "industry": "Healthcare",
+      "owner": "Amara Singh",
+      "jurisdiction": "New York, US",
+      "risk": "High",
+      "activeContractIds": [
+        "ctr_zenith_dpa"
+      ],
+      "notes": "Privacy-sensitive buyer.",
+      "archivedAt": null,
+      "createdAt": "2026-06-04T11:00:00.000Z",
+      "updatedAt": "2026-06-11T09:15:00.000Z"
+    },
+    {
+      "id": "cpt_nova",
+      "name": "Nova Labs",
+      "industry": "Financial services",
+      "owner": "Mina Patel",
+      "jurisdiction": "California, US",
+      "risk": "Low",
+      "activeContractIds": [
+        "ctr_nova_order"
+      ],
+      "notes": "Existing customer with renewal window.",
+      "archivedAt": null,
+      "createdAt": "2026-05-01T12:00:00.000Z",
+      "updatedAt": "2026-06-07T10:00:00.000Z"
+    }
+  ],
+  "activity": [
+    {
+      "id": "act_mrkb8fgn_j3vyxy",
+      "actor": "Josh Storm",
+      "action": "flagged contract renewal",
+      "entityType": "contracts",
+      "entityId": "ctr_nova_order",
+      "metadata": {
+        "title": "Nova Labs order form"
+      },
+      "createdAt": "2026-07-14T07:08:45.767Z"
+    },
+    {
+      "id": "act_seed_1",
+      "actor": "Amara Singh",
+      "action": "advanced contract stage",
+      "entityType": "contracts",
+      "entityId": "ctr_zenith_dpa",
+      "metadata": {
+        "title": "Zenith Health DPA"
+      },
+      "createdAt": "2026-06-11T09:15:00.000Z"
+    },
+    {
+      "id": "act_seed_2",
+      "actor": "Noah Reed",
+      "action": "created approval",
+      "entityType": "approvals",
+      "entityId": "apr_acme_finance",
+      "metadata": {
+        "reviewName": "Acme finance review"
+      },
+      "createdAt": "2026-06-10T16:00:00.000Z"
+    },
+    {
+      "id": "act_seed_3",
+      "actor": "Mina Patel",
+      "action": "created obligation",
+      "entityType": "obligations",
+      "entityId": "obl_nova_qbr",
+      "metadata": {
+        "obligation": "Quarterly business review"
+      },
+      "createdAt": "2026-06-07T10:00:00.000Z"
+    }
+  ]
+}
